@@ -9,7 +9,6 @@ class BreakoutGame:
         self.lives = LIVES
         self.score = 0
         self.game_over = False
-
         self.paddle = Paddle((SCREEN_WIDTH - PADDLE_WIDTH) / 2)
         self.ball = Ball(
             SCREEN_WIDTH / 2, PADDLE_Y - BALL_RADIUS * 2, BALL_SPEED, -BALL_SPEED, BALL_RADIUS)
