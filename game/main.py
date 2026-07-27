@@ -1,6 +1,5 @@
 import pygame
-import time
-from constants import SCREEN_WIDTH, SCREEN_HEIGHT, FPS
+from constants import *
 from breakout_game import BreakoutGame
 
 pygame.init()
@@ -15,7 +14,18 @@ while running:
         if event.type == pygame.QUIT:
             running = False
 
-    screen.fill((20, 20, 20))
+    keys = pygame.key.get_pressed()
+
+    if keys[pygame.K_a]:
+        direction = 'left'
+    elif keys[pygame.K_d]:
+        direction = 'right'
+    else:
+        direction = 'still'
+
+    game.update(direction)
+    screen.fill(BACKGROUND_COLOR)
+    game.draw(screen)
     pygame.display.flip()
     clock.tick(FPS)
 

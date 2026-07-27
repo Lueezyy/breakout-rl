@@ -3,7 +3,6 @@ import pygame
 from constants import *
 from ball import Ball
 from paddle import Paddle
-from brick import Brick
 
 class BreakoutGame:
     def __init__(self):
@@ -13,14 +12,13 @@ class BreakoutGame:
 
         self.paddle = Paddle((SCREEN_WIDTH - PADDLE_WIDTH) / 2)
         self.ball = Ball(
-            SCREEN_WIDTH / 2, PADDLE_Y - BALL_RADIUS * 2, BALL_SPEED, -BALL_SPEED)
+            SCREEN_WIDTH / 2, PADDLE_Y - BALL_RADIUS * 2, BALL_SPEED, -BALL_SPEED, BALL_RADIUS)
         self.bricks = []
-        self.create_bricks()
 
     def update(self, direction):
         self.paddle.move(direction)
         self.ball.update()
-        self.handle_wall_collisions
+        self.handle_wall_collisions()
 
     def handle_wall_collisions(self):
         if self.ball.x - self.ball.radius <= 0:
@@ -41,3 +39,7 @@ class BreakoutGame:
 
             if self.lives <= 0:
                 self.game_over = True
+
+    def draw(self, screen):
+        self.paddle.draw(screen)
+        self.ball.draw(screen)
